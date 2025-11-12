@@ -182,3 +182,10 @@ html, body {
   .button-1:focus {
     background-color: #ff2828;
   }
+
+  .success-message {
+    color: green;
+    font-weight: bold;
+    margin-bottom: 20px;
+    
+  }

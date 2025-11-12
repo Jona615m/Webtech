@@ -17,7 +17,6 @@
         <div class="nav-links">
             <a href="{{ url('') }}">Home</a>
             <a href="{{ url('show') }}">Info Page</a>
-            <a href="{{ url('update') }}">Update Page</a>
             <a href="{{ url('create') }}">Create Page</a>
         </div>
     </header>
@@ -44,7 +43,7 @@
                 <li>
                     {{ $comp->name }}
                     <a href="{{ url('show/') }}" class="button">More Info</a>
-                    <a href="{{ url('update/') }}" class="button">Edit</a>
+                    <a href="{{ url('update/' . $comp->id) }}" class="button">Edit</a>
 
                     <!-- Delete form -->
                     <form action="{{ url('delete/' . $comp->id) }}" method="POST" style="display: inline;">

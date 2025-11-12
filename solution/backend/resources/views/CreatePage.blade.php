@@ -17,7 +17,6 @@
 			<div class="nav-links">
 				<a href="{{ url('') }}">Home</a>
 				<a href="{{ url('show') }}">Info Page</a>
-				<a href="{{ url('update') }}">Update Page</a>
 				<a href="{{ url('create') }}">Create Page</a>
 			</div>
 
