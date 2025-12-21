@@ -18,6 +18,17 @@
             <a href="{{ url('') }}">Home</a>
             <a href="{{ url('show') }}">Info Page</a>
             <a href="{{ url('create') }}">Create Page</a>
+            @auth
+                <a href="{{ url('favorites') }}">Favorites</a>
+                <span style="color: white; margin: 0 10px;">Welcome, {{ Auth::user()->name }}!</span>
+                <form action="{{ url('logout') }}" method="POST" style="display: inline;">
+                    @csrf
+                    <button type="submit" class="nav-links button">Logout</button>
+                </form>
+            @else
+                <a href="{{ url('login') }}">Login</a>
+                <a href="{{ url('signup') }}">Sign Up</a>
+            @endauth
         </div>
     </header>
 
@@ -44,6 +55,20 @@
                     {{ $comp->name }}
                     <a href="{{ url('show/') }}" class="button">More Info</a>
                     <a href="{{ url('update/' . $comp->id) }}" class="button">Edit</a>
+
+                    @auth
+                        <!-- Favorite button -->
+                        <form action="{{ url('favorite/' . $comp->id) }}" method="POST" style="display: inline;">
+                            @csrf
+                            <button type="submit" class="button">
+                                @if(in_array($comp->id, $favoritedCompIds))
+                                    Unfavorite
+                                @else
+                                    Favorite
+                                @endif
+                            </button>
+                        </form>
+                    @endauth
 
                     <!-- Delete form -->
                     <form action="{{ url('delete/' . $comp->id) }}" method="POST" style="display: inline;">

@@ -1,0 +1,250 @@
+During this activity, you develop a web application based on CRUD operations.
+Quickly explain how these operations are supported in your system:
+
+How is the data being handled from the front-end to the back-end and database, and back?
+
+Front-end to back-end user clicks or submits a form, links send GET requests via a URL, froms then send a POST request with data and CRSF tokens as Security
+
+The data base interaction is through a controller that uses a Comp model and uses methods as Comp::all(), $comp->save() and this qutomatically make queries 
+
+What are the HTTP methods used in your application for each operation?
+
+CREATE - POST
+Operation: Creating a comp
+Route: POST /create
+
+Read - GET
+(only showing 2 - we got more)
+
+Operation 1: View all comps
+GET / - goes to the homepage
+
+Operation 2: Show create form
+GET /create - displays our create form 
+
+UPDATE - PUT
+Operation: Updates a comp
+Route. PUT /update/{id}
+
+DELETE - DELETE
+Operation: Delete a comp 
+Route DELETE /delete/{id}
+
+
+How did you handle the correct HTTP methods?
+
+GET: 
+<a href="{{ url('show/' . $comp->id) }}">More Info</a>
+<a href="{{ url('update/' . $comp->id) }}">Edit</a>
+
+POST
+<form action="{{ url('create') }}" method="POST">
+    @csrf
+
+<!-- our code -->
+
+</form>
+
+PUT
+
+DELETE
+
+
+--------------------------------------------------------------------------------------------
+For this web application, you are using an MVC framework to develop it. Explain the Model part of the MVC:
+
+What is a Model in MVC?
+The model is the structure  of our data. in our web application, the comp model is our data where it displays name, description and etc.
+
+What model(s) do you have in your application?
+We have a composition model, and a user model.
+
+Comp model:
+    id - unique identifer 
+    name - name of the comp
+    description - decription of the comp
+
+User model:
+    Name 
+    Email
+    Password
+        Password has been hashed.
+
+How is this model related to the database?
+The comp model is the comps table in our database, Laravel connect the model to the database automatically, this means that each of our obj is matching a row  - id to id etc.
+
+The User model is used for our sign up and login service. We have a table for our users, so whenever a user signs up, it will be stored in the database.
+
+How do you use this model to retrieve or update the resources from the database?
+
+Retrieve data: Comp::all() to get all comps or Comp::find($id) to find specific data
+
+Create a comp we will call the $comp->save() to insert it into a new row in our database
+
+--------------------------------------------------------------------------------------------
+During the previous assignment, you validated the data being input in a form using JavaScript. Explain:
+
+Is JavaScript validation enough to have consistent resources in your database? Why yes/no?
+
+No JavaScript is not enough to validate consistent resource in our data base, because JavaScript runs in the users browser, which means that the user has complete control over the JS and here they can edit their data
+
+Independently of the answer to the previous question, would you validate data both at the front-end and back-end side? Why yes/no?
+
+Yes, we would use both for front-end and back-end, the frontend is for the immediate feedback for the user, and the back-end is where we would use laravel since it provides security 
+
+--------------------------------------------------------------------------------------------
+Why is it important to restrict actions in the first place? 
+It important to restrict actions since every user shouldn’t be able to view, change or delete data.
+
+How do you hide restricted actions from even appearing on the website?
+To hide restricted actions from appearing on the website, you can check the user’s role or permission when they are rendering the page.
+
+How do you ensure smart users cannot send requests to restricted actions?
+To make sure “smart” users can’t send request to restricted actrions, you secure everything on the server, this means if a person tries to send a “POST, PUT, or DELETE” manually the server will reject it.
+
+How do you validate (i.e., test) that you are restricting actions?
+To validate you can test manually and automatiacally, to test manually you can log in using different types of users and to test automatically you can write a test that wil lverify that a user is unauthorized
+
+
+--------------------------------------------------------------------------------------------
+
+How can you validate the performance of the application? In other words, what steps must you take to ensure the application is ready according to its needs? (e.g., if you have an e-commerce site, a typical day vs black Friday)
+To validate the performance, you can decide how much traffic the web page can handle, so to test it you can test the normal traffic and its peak traffic, after you can messure the response time and find the mistakes in the web and fix them
+
+When do you need to scale your application? If necessary, how would you consider scaling your application for your specific use case? Is there any configuration you should change? (hint: where are you storing sessions?)
+You need to scale your webpage when the response times slows down and the resource usage is constantly high
+
+How does performance relate to greenability? What changes would you make to your application (code, configuration, deployment, etc) to ensure it is running green?
+To help making sure that your website is perfomance is grren, you can change the cache so it doesn’t need to go through the same stages everytime you load a page, auto play videoes is highly not recommended and web updating the server do it at day light so it can run on green energy. 
+
+---------------------------------------------------------------------------
+
+While your application is far from being RESTful, you can see that CRUD-type applications are not restricted to being only stateful:
+Why is your current application not RESTful?
+Our application uses sessions for storing user authentication on the server, REST requires stateless communication,, where each request contains all needed information. we are also retruning HTML views instead of JSON data and using CRSF tokens which needs session state
+
+What changes do you need to apply to make it RESTful?
+Replace sessions-based authentication with tokens that clients sends into the header. Returning the JSON responses instead of using the blade views. We need to remove the CRSF tokens and use token-based authentication.
+
+Considering that we use sessions to store authenticated users, how RESTful applications impact this feature? Is it even possible to have authenticated users? Why?
+A
+
+
+
+---------------------------------------------------------------------------
+Know exactly:
+	•	Model → data + database
+	•	View → UI / Blade
+	•	Controller → logic
+
+“Which layer handles validation?”
+✔ Controller (backend)
+
+---------------------------------------------------------------------------
+Method      Purpose
+GET         Retrieve data
+POST        Create
+PUT/PATCH   Update
+DELETE      Delete
+
+“Which HTTP method should not change server state?”
+✔ GET
+
+---------------------------------------------------------------------------
+“Why are sessions not RESTful?”
+✔ Server stores state
+
+---------------------------------------------------------------------------
+This WILL be tested.
+	•	Authentication → identity
+	•	Authorization → permissions
+
+“Checking if a user owns a resource is…”
+✔ Authorization
+
+---------------------------------------------------------------------------
+“Why is backend validation required?”
+
+Structure:
+	1.	Frontend validation improves UX
+	2.	Frontend can be bypassed
+	3.	Backend ensures security & data integrity
+
+---------------------------------------------------------------------------
+“Why isn’t your app RESTful?”
+
+Structure:
+	1.	Uses sessions (stateful)
+	2.	Returns HTML views
+	3.	Uses CSRF tokens
+
+Then:
+
+“To make it RESTful…”
+
+	•	Use JWT
+	•	Return JSON
+	•	Stateless auth
+
+
+---------------------------------------------------------------------------
+MVC is the model view controller. and is a design pattern that separates the application into three parts
+
+Model: is the data layer, the comp and user models represents the database and handles operations like Comp::all() or $comp->save()
+
+View: is what the user sees, this is our blade templates
+
+Controller: is the middel layer that connects everything, from the compcontroller receiving a request from the database, and it being passed to the view.
+
+---------------------------------------------------------------------------
+RESTful (Representational State Transfer) is an architectural style where the server doesn't store any state between the client requests - reach request must contain all the informartion to process it.
+
+Our project isn't RESTful since it returns the HTML view instead of JSON data and we uses Laravels @CSRF tokens.
+
+To make the application RESTful we should replace the session based authentication with JWT tokens that clients send in the Authorization header with each request and then return the JSON instead nof the blade.php view and make the server stateless
+
+The difference is that RESTful are verifing on every request rather than using memory of previous requests
+
+The reason why RESTful matters is that no session storage making it perfect for distributed systems to handle
+
+---------------------------------------------------------------------------
+JWT Token
+JSON Web Token is three parts separated by dots: header.payload.signature
+Header has a algorithm info, payload has user data like userID and expiration., signature verifies token hasn't been tampered. When a user logs in, the server creates a JWT token with user info and returns it. For the quthenticated requests the cliens reads the user from the payload, unlike sessions where they are being stored like "User Pikkehansi is logged in", the JWT contains "i am user Pikkehansi" and then the server just verifies its valid making it statless. Tokens aren't encrypted but it expires after a set time
+
+
+---------------------------------------------------------------------------
+Validation
+Javascript validation is NOT enoguh because it runs in the users browser, where the user can control everything and bypass it. Its important to use both frontend (immediate feedback) and backend (Laravel validation for security and data integrity). Backend validation is required becuase the frontend can be bypassed very easily 
+
+
+
+---------------------------------------------------------------------------
+Authorization vs Authentication 
+Authentication = proving who you are (login). Authorization = what you're allowed to do (permissions). To restrict actions: check the user role when rendering the page. its important to validate on the server since the smart users can send a manual request and delete what they want.
+
+
+---------------------------------------------------------------------------
+Performance & Scaling
+Test normal traffic vs peak traffic, measure the response time, scale when the response time are slow and the resource usage is constantly high
+
+
+
+
+
+
+
+---------------------------------------------------------------------------
+
+
+
+
+---------------------------------------------------------------------------
+Hiding delete button is NOT security - must validate server-side
+CSRF protects against cross-site attacks but not unauthorized logged-in users
+Controller handles validation (backend layer)
+Each Model represents a database table, each object is a row
+Sessions violate REST because server stores state
+JWT makes authentication stateless and scalable
+
+---------------------------------------------------------------------------

@@ -1,17 +1,3 @@
-/*const deletebuttons = document.querySelectorAll(".button-1");
-
-deletebuttons.forEach(button =>{
-    button.addEventListener("click", () =>{
-        const li = button.closest("li")
-        if (li){
-            const confirmed = confirm("Are you sure you want to delete this comp?");
-            if (confirmed){
-                li.remove();
-            }
-        }
-    });
-});*/
-
 const reloadButton = document.querySelector(".reload");
 
 if (reloadButton){
@@ -20,26 +6,72 @@ if (reloadButton){
     });
 }
 
-const form = document.querySelector(".create-form");
+// CREATE FORM
+const formCreate = document.querySelector(".create-form");
+if (formCreate) {
+    formCreate.addEventListener("submit", (e) => {
+        const CreateName = document.getElementById("CreateName");
+        const CreateDescription = document.getElementById("CreateDescription");
+        const CreateErrorName = document.getElementById("create-error");
+        const CreateErrorDescription = document.getElementById("create-error2");
 
-if (form) {
-form.addEventListener("submit", (e) =>{
-    let compId = document.getElementById("id");
-    let compName = document.getElementById("name");
-    let compInfo = document.getElementById("description");
+        let hasError = false;
 
-    if (compId.value === "" || compName.value === "" || compInfo.value === "") {
-        e.preventDefault();
-        if (compId.value === ""){
-            compId.style.border = "2px solid red"
+        if (CreateName.value.trim() === "") {
+            CreateName.style.border = "2px solid red";
+            CreateErrorName.textContent = "Name cannot be empty";
+            CreateErrorName.style.color = "red";
+            hasError = true;
+        } else {
+            CreateName.style.border = "";
+            CreateErrorName.textContent = "";
         }
-        if (compName.value === ""){
-            compName.style.border = "2px solid red"
+
+        if (CreateDescription.value.trim() === "") {
+            CreateDescription.style.border = "2px solid red";
+            CreateErrorDescription.textContent = "Description cannot be empty";
+            CreateErrorDescription.style.color = "red";
+            hasError = true;
+        } else {
+            CreateDescription.style.border = "";
+            CreateErrorDescription.textContent = "";
         }
-        if (compInfo.value === ""){
-            compInfo.style.border = "2px solid red"
-        }
-    }
-});
+
+        if (hasError) e.preventDefault(); // stop form submission
+    });
 }
 
+// UPDATE FORM
+const formUpdate = document.querySelector(".update-form");
+if (formUpdate) {
+    formUpdate.addEventListener("submit", (e) => {
+        const compName = document.getElementById("name");
+        const compInfo = document.getElementById("description");
+        const UpdateErrorName = document.getElementById("update-error");
+        const UpdateErrorDescription = document.getElementById("update-error2");
+
+        let hasError = false;
+
+        if (compName.value.trim() === "") {
+            compName.style.border = "2px solid red";
+            UpdateErrorName.textContent = "Name cannot be empty";
+            UpdateErrorName.style.color = "red";
+            hasError = true;
+        } else {
+            compName.style.border = "";
+            UpdateErrorName.textContent = "";
+        }
+
+        if (compInfo.value.trim() === "") {
+            compInfo.style.border = "2px solid red";
+            UpdateErrorDescription.textContent = "Description cannot be empty";
+            UpdateErrorDescription.style.color = "red";
+            hasError = true;
+        } else {
+            compInfo.style.border = "";
+            UpdateErrorDescription.textContent = "";
+        }
+
+        if (hasError) e.preventDefault(); // stop form submission
+    });
+}

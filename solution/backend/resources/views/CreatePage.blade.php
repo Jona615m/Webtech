@@ -18,6 +18,17 @@
 				<a href="{{ url('') }}">Home</a>
 				<a href="{{ url('show') }}">Info Page</a>
 				<a href="{{ url('create') }}">Create Page</a>
+				@auth
+                <a href="{{ url('favorites') }}">Favorites</a>
+                <span style="color: white; margin: 0 10px;">Welcome, {{ Auth::user()->name }}!</span>
+                <form action="{{ url('logout') }}" method="POST" style="display: inline;">
+                    @csrf
+                    <button type="submit" class="nav-links button">Logout</button>
+                </form>
+            @else
+                <a href="{{ url('login') }}">Login</a>
+                <a href="{{ url('signup') }}">Sign Up</a>
+            @endauth
 			</div>
 
 		</header>
@@ -31,16 +42,19 @@
                 </div>
             @endif
 
-		<form action="{{ url('create') }}" method="POST" class="create-form">
-    		@csrf
-    		<label for="name">Comp Name:</label>
-   			 <input type="text" id="name" name="name">
-
-   			 <label for="description">Comp info:</label>
-   			 <textarea id="description" name="description"></textarea>
-
-   			 <button type="submit" class="button" id="create-button">Create Comp</button>
-		</form>
+			<form action="{{ url('create') }}" method="POST" class="create-form">
+				@csrf
+			
+				<label for="CreateName">Comp Name:</label>
+				<input type="text" id="CreateName" name="name">
+				<div id="create-error"></div>
+			
+				<label for="CreateDescription">Comp info:</label>
+				<textarea id="CreateDescription" name="description"></textarea>
+				<div id="create-error2"></div>
+			
+				<button type="submit" class="button">Create Comp</button>
+			</form>
 
 
 

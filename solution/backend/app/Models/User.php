@@ -35,6 +35,10 @@ class User extends Authenticatable
 
     /**
      * Get the attributes that should be cast.
+     * 
+     * Casting ensures data is in the correct format:
+     * - 'datetime' converts timestamp to Carbon instance
+     * - 'hashed' automatically hashes passwords when setting
      *
      * @return array<string, string>
      */
@@ -42,7 +46,28 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password' => 'hashed', // Automatically hashes password when User::create(['password' => 'plain'])
         ];
+    }
+
+    /**
+     * MANY-TO-MANY RELATIONSHIP: Get the user's favorite comps
+     * 
+     * This creates a many-to-many relationship between Users and Comps
+     * - A user can favorite many comps
+     * - A comp can be favorited by many users
+     * - Uses 'favorites' as the pivot table
+     * 
+     * Usage examples:
+     * - Get all favorites: auth()->user()->favorites
+     * - Add favorite: auth()->user()->favorites()->attach($compId)
+     * - Remove favorite: auth()->user()->favorites()->detach($compId)
+     * - Toggle favorite: auth()->user()->favorites()->toggle($compId)
+     * 
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function favorites()
+    {
+        return $this->belongsToMany(Comp::class, 'favorites');
     }
 }
