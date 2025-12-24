@@ -138,21 +138,22 @@ Know exactly:
 	•	Controller → logic
 
 “Which layer handles validation?”
-✔ Controller (backend)
+Controller (backend)
 
 ---------------------------------------------------------------------------
 Method      Purpose
 GET         Retrieve data
 POST        Create
-PUT/PATCH   Update
+PUT         Replaces entire resource 
+PATCH       Partial update 
 DELETE      Delete
 
 “Which HTTP method should not change server state?”
-✔ GET
+GET
 
 ---------------------------------------------------------------------------
 “Why are sessions not RESTful?”
-✔ Server stores state
+Server stores state
 
 ---------------------------------------------------------------------------
 This WILL be tested.
@@ -160,7 +161,7 @@ This WILL be tested.
 	•	Authorization → permissions
 
 “Checking if a user owns a resource is…”
-✔ Authorization
+Authorization
 
 ---------------------------------------------------------------------------
 “Why is backend validation required?”
@@ -226,18 +227,25 @@ Authentication = proving who you are (login). Authorization = what you're allowe
 
 ---------------------------------------------------------------------------
 Performance & Scaling
-Test normal traffic vs peak traffic, measure the response time, scale when the response time are slow and the resource usage is constantly high
-
-
-
-
-
+Test normal traffic vs peak traffic, measure the response time, scale when the response time are slow and the resource usage is constantly high. For greenability: use caching to reduce database queries, avoid auto play vidoes, update servers during daylight for green energy. Sessions are stoed on a server, which makes scaling a problem and thats another reason for using JWT tokens instead. 
 
 
 ---------------------------------------------------------------------------
+Data flow
+User clicks/submits form → Route sends to controller → controller uses Model (Comp::all(), $comp->save()) → Model queries database → Returns data to controller → controller passes to the view → view displays HTML. Links send GET via URL, forms send POST with data and CSRF tokens for security 
 
+---------------------------------------------------------------------------
+Cache is a temporary storage that saves frequently used data, so we don't need to fetch it from a database everytime. 
 
+Example: Instead of running Comp::all() on every page load, we can store the result in the cache for 10 minutes. Next requests get data from the cache making it fast instead of the slow database load.
 
+How it works: First request → query database → store result in cache → next request → get from cache (skipping the database step) → cache expires after set time → repeat
+
+Why use it: Database queries are slow and expensive. A cache is fast. It reduces the server load and improving the response time
+
+Greenability: Fewer database queries = less resource usage (CPU) = less energy consumption = grenner application
+
+In laravel the cache could be made with: Cache::remember('comps', 600, function() { return Comp::all(); })  -  this stores comps for 10 minutes before expiring.
 
 ---------------------------------------------------------------------------
 Hiding delete button is NOT security - must validate server-side
@@ -248,3 +256,36 @@ Sessions violate REST because server stores state
 JWT makes authentication stateless and scalable
 
 ---------------------------------------------------------------------------
+HTTP status codes
+200 OK - Successful GET
+201 CREATED - Resource created 
+302 REDIRECT - After POST in Laravel
+401 UNAUTHORIZED - not logged in
+403 FORBIDDEN - logged in but not allowed
+404 NOT FOUND - resource doesn't exist 
+500 SERVER ERROR - Backend bug
+
+---------------------------------------------------------------------------
+CSRF vs Authorization 
+CRSF protects against cross-site attacks
+CRSF does not protect against a logged in user doing something they aren't allowed to
+Autorization must be checked in the controller
+
+---------------------------------------------------------------------------
+Client-side validation runs in the user's broswe using JS and gigving fast feedback, however its not secure because it can be bypassed by the "smart" user on the website. Server-side validation runs on the server in the controller ensuring only valid data enters the database ensuring actually security and data integrity. 
+
+---------------------------------------------------------------------------
+Manual Tetsing - loggin in as differnet users (regular user, admin, no login) and try restricted actions and try being the "smart" user by sending HTTP method such as DELETE/PUT
+
+The automatic test can be written to simulate unauthorized users tyring to do restricted actions and verifying the response
+
+"<?php
+public function test_guest_cannot_delete_comp()
+{
+    $comp = Comp::factory()->create();
+    
+    $response = $this->delete('/delete/' . $comp->id);
+    
+    $response->assertStatus(401); // or assertRedirect('/login')
+}"
+
